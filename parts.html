@@ -7,36 +7,80 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c1117">
 <title>ФОРС – Устройство генератора</title>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 <header><div class="shell bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i></span>ФОРС</a><span class="flag">Демонстрационный проект</span><nav aria-label="Основная навигация"><a href="index.html">Главная</a><a href="parts.html" aria-current="page">Устройство</a><a href="applications.html">Применение</a></nav></div></header>
 <main><section class="page-lead"><div class="shell page-grid">
-<div class="page-copy"><h1>Устройство генератора</h1><p>Рассмотрите корпус и внешние узлы промышленной электростанции.</p></div>
+<div class="page-copy"><h1>Устройство генератора</h1><p>Откройте сервисную дверь или решётку, чтобы рассмотреть двигатель и систему охлаждения.</p></div>
 <div class="page-photo" role="img" aria-label="Выхлопной узел и вентиляционная решётка вблизи" style="--photo:url('assets/details.webp')"></div>
 </div></section><section class="inspection" id="parts" aria-labelledby="parts-title"><div class="shell">
-<div class="inspection-head"><h2 id="parts-title">Рассмотрите узлы</h2><p><span class="hover-hint">Наведите курсор на точку</span><span class="touch-hint">Нажмите на точку</span></p></div>
+<div class="inspection-head"><h2 id="parts-title">Рассмотрите узлы</h2><p><span class="hover-hint">Наведите лупу. Нажмите на дверь или решётку.</span><span class="touch-hint">Нажмите на дверь или решётку</span></p></div>
 <div class="inspect-grid">
-<div class="machine" role="group" aria-label="Узлы на изображении генератора">
+<div class="machine" id="machine" role="group" aria-label="Интерактивный вид генератора" data-view="closed">
+<div class="machine-open" aria-hidden="true"></div>
+<div class="machine-lens" aria-hidden="true" hidden></div>
 <button class="part" type="button" style="--x:70%;--y:19%;--w:17%;--h:10%" aria-label="Выхлопная система" aria-pressed="false" aria-controls="part-panel" data-description="Отводит выхлопные газы от двигателя. Глушитель уменьшает шум выхлопа."></button>
-<button class="part" type="button" style="--x:86%;--y:48%;--w:12%;--h:35%" aria-label="Вентиляционная решётка" aria-pressed="false" aria-controls="part-panel" data-description="Через решётку проходит воздух для охлаждения оборудования внутри корпуса."></button>
-<button class="part" type="button" style="--x:40%;--y:49%;--w:19%;--h:31%" aria-label="Сервисная дверь" aria-pressed="false" aria-controls="part-panel" data-description="Открывает доступ к оборудованию внутри корпуса для осмотра и обслуживания."></button>
+<button class="part" type="button" style="--x:86%;--y:48%;--w:12%;--h:35%" data-open="grille" aria-label="Вентиляционная решётка" aria-pressed="false" aria-controls="part-panel" data-description="Через решётку проходит воздух для охлаждения оборудования внутри корпуса."></button>
+<button class="part" type="button" style="--x:40%;--y:49%;--w:19%;--h:31%" data-open="door" aria-label="Сервисная дверь" aria-pressed="false" aria-controls="part-panel" data-description="Открывает доступ к оборудованию внутри корпуса для осмотра и обслуживания."></button>
 <button class="part" type="button" style="--x:62%;--y:75%;--w:29%;--h:8%" aria-label="Опорная рама" aria-pressed="false" aria-controls="part-panel" data-description="Несёт вес установки и служит основанием для её размещения на площадке."></button>
 </div>
-<div class="part-panel" id="part-panel" aria-live="polite" aria-atomic="true">
-<h3>Выберите узел</h3><p>Здесь появится описание его назначения.</p>
+<div class="part-panel" id="part-panel">
+<div class="part-copy" role="status" aria-atomic="true">
+<h3>Осмотрите генератор</h3><p>За сервисной дверью находится двигатель, за решёткой – вентилятор и радиатор.</p>
+</div>
+<div class="machine-controls" aria-label="Открытие корпуса" role="group">
+<button type="button" data-view-toggle="door" aria-controls="machine" aria-pressed="false">Открыть дверь</button>
+<button type="button" data-view-toggle="grille" aria-controls="machine" aria-pressed="false">Открыть решётку</button>
+</div>
+<p class="machine-note">Внутреннее устройство показано на иллюстрации.</p>
 </div>
 </div>
 </div></section>
-<div class="shell"><a class="next-link" href="applications.html">Посмотреть сценарии применения</a></div><script>const parts = document.querySelectorAll('.part');
+<div class="shell"><a class="next-link" href="applications.html">Посмотреть сценарии применения</a></div><script>
+const machine = document.querySelector('#machine');
+const lens = machine.querySelector('.machine-lens');
+const parts = machine.querySelectorAll('.part');
+const controls = document.querySelectorAll('[data-view-toggle]');
 const partTitle = document.querySelector('#part-panel h3');
-const partDescription = document.querySelector('#part-panel p');
+const partDescription = document.querySelector('#part-panel .part-copy p');
+const views = {
+  door: {
+    name: 'дверь',
+    title: 'Двигатель',
+    description: 'За сервисной дверью видны двигатель, трубопроводы и элементы проводки.'
+  },
+  grille: {
+    name: 'решётку',
+    title: 'Вентилятор и радиатор',
+    description: 'За решёткой виден вентилятор. Он прогоняет воздух через радиатор для отвода тепла.'
+  }
+};
 
 function showPart(part) {
-  if (part.getAttribute('aria-pressed') === 'true') return;
+  if (machine.dataset.view !== 'closed') return;
   parts.forEach(button => button.setAttribute('aria-pressed', String(button === part)));
   partTitle.textContent = part.getAttribute('aria-label');
   partDescription.textContent = part.dataset.description;
+}
+
+function toggleView(name) {
+  const next = machine.dataset.view === name ? 'closed' : name;
+  machine.dataset.view = next;
+  controls.forEach(control => {
+    const key = control.dataset.viewToggle;
+    const open = next === key;
+    control.setAttribute('aria-pressed', String(open));
+    control.textContent = (open ? 'Закрыть ' : 'Открыть ') + views[key].name;
+  });
+  const part = machine.querySelector('[data-open="' + name + '"]');
+  if (next === 'closed') {
+    showPart(part);
+    return;
+  }
+  parts.forEach(button => button.setAttribute('aria-pressed', String(button === part)));
+  partTitle.textContent = views[name].title;
+  partDescription.textContent = views[name].description;
 }
 
 parts.forEach(part => {
@@ -46,7 +90,31 @@ parts.forEach(part => {
   part.addEventListener('focus', () => {
     if (part.matches(':focus-visible')) showPart(part);
   });
-  part.addEventListener('click', () => showPart(part));
+  part.addEventListener('click', () => {
+    if (part.dataset.open) toggleView(part.dataset.open);
+    else showPart(part);
+  });
+});
+controls.forEach(control => {
+  control.addEventListener('click', () => toggleView(control.dataset.viewToggle));
+});
+machine.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse') return;
+  const rect = machine.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  const radius = lens.offsetWidth / 2 || 68;
+  const zoom = 1.8;
+  lens.style.left = x + 'px';
+  lens.style.top = y + 'px';
+  lens.style.backgroundSize = rect.width * zoom + 'px ' + rect.height * zoom + 'px';
+  lens.style.backgroundPosition = radius - x * zoom + 'px ' + (radius - y * zoom) + 'px';
+  lens.hidden = false;
+});
+machine.addEventListener('pointerleave', () => { lens.hidden = true; });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || machine.dataset.view === 'closed') return;
+  if (document.activeElement.closest('#parts')) toggleView(machine.dataset.view);
 });
 </script></main>
 <footer><div class="shell"><span>ФОРС · Концепт сайта-презентации</span><a href="index.html">На главную</a></div></footer>

@@ -113,3 +113,19 @@ nav a{font-size:.875rem;min-height:34px}
 .page-photo{min-height:0;aspect-ratio:3/2;background:var(--photo) center/cover}
 .application{gap:10px}
 }
+
+/* Generator inspection */
+.machine{--machine-state:var(--generator-image);overflow:hidden;isolation:isolate;cursor:zoom-in}
+.machine[data-view=door]{--machine-state:url("assets/door-open.webp")}
+.machine[data-view=grille]{--machine-state:url("assets/grille-open.webp")}
+.machine-open{position:absolute;inset:0;background:var(--machine-state) center/100% 100% no-repeat;opacity:0;transition:opacity .28s ease-out;pointer-events:none}
+.machine:not([data-view=closed]) .machine-open{opacity:1}
+.machine .part{z-index:2}
+.machine:not([data-view=closed]) .part:not([data-open]){visibility:hidden}
+.machine:not([data-view=closed]) .part[aria-pressed=true]{background:transparent;border-color:transparent}
+.machine:not([data-view=closed]) .part[aria-pressed=true]::after{content:"−"}
+.machine-lens{position:absolute;z-index:1;width:136px;height:136px;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;border:2px solid var(--amber);background:#101820 var(--machine-state) no-repeat;box-shadow:0 0 0 5px #0c1117a6,0 8px 24px #0009}
+.machine-controls{display:grid;gap:8px;margin-top:21px}
+.machine-controls button{min-height:44px;text-align:left;padding:9px 13px;color:var(--paper);font:inherit;font-weight:700;background:transparent;border:1px solid var(--line);cursor:pointer}
+.machine-controls button:hover,.machine-controls button[aria-pressed=true]{color:var(--amber);border-color:var(--amber)}
+.part-panel .machine-note{font-size:.875rem;margin-top:13px}
