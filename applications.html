@@ -7,10 +7,17 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0c1117">
 <title>ФОРС – Сценарии применения</title>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
+<script src="menu.js" defer></script>
 </head>
 <body>
-<header><div class="shell bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i></span>ФОРС</a><span class="flag">Демонстрационный проект</span><nav aria-label="Основная навигация"><a href="index.html">Главная</a><a href="parts.html">Устройство</a><a href="applications.html" aria-current="page">Применение</a></nav></div></header>
+<header class="catalog-header"><div class="shell catalog-bar">
+<a class="brand" href="index.html" aria-label="ФОРС – главная"><span class="mark" aria-hidden="true"><i></i><i></i></span>ФОРС</a>
+<nav class="catalog-nav" id="catalog-nav" aria-label="Разделы каталога"><a href="spares.html">Запчасти</a><a href="brands.html">Марки</a><a href="engines.html">Двигатели</a><a href="equipment.html">Техника</a><a href="delivery.html">Доставка</a><a href="contacts.html">Контакты</a></nav>
+<a class="photo-link" href="photo.html">Подобрать по фото</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="catalog-nav quick-nav" aria-label="Открыть меню"><i></i><i></i></button>
+<nav class="quick-nav" id="quick-nav" aria-label="Демонстрация" hidden><a href="index.html">Главная</a><a href="parts.html#parts">Интерактивный осмотр</a><a href="applications.html">Сценарии применения</a></nav>
+</div></header>
 <main><section class="page-lead"><div class="shell page-grid">
 <div class="page-copy"><h1>Где нужен резерв</h1><p>На каждом объекте свой список оборудования, которое должно продолжать работать при отключении сети.</p></div>
 <div class="page-photo" role="img" aria-label="Генератор у погрузочной зоны склада" style="--photo:url('assets/scenes.webp')"></div>
