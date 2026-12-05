@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Интерактивная схема промышленного генератора.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1117">
+<title>ФОРС – Устройство генератора</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><div class="shell bar"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><i></i><i></i></span>ФОРС</a><span class="flag">Демонстрационный проект</span><nav aria-label="Основная навигация"><a href="index.html">Главная</a><a href="parts.html" aria-current="page">Устройство</a><a href="applications.html">Применение</a></nav></div></header>
+<main><section class="page-lead"><div class="shell page-grid">
+<div class="page-copy"><h1>Устройство генератора</h1><p>Рассмотрите корпус и внешние узлы промышленной электростанции.</p></div>
+<div class="page-photo" role="img" aria-label="Выхлопной узел и вентиляционная решётка вблизи" style="--photo:url('assets/details.webp')"></div>
+</div></section><section class="inspection" id="parts" aria-labelledby="parts-title"><div class="shell">
+<div class="inspection-head"><h2 id="parts-title">Рассмотрите узлы</h2><p><span class="hover-hint">Наведите курсор на точку</span><span class="touch-hint">Нажмите на точку</span></p></div>
+<div class="inspect-grid">
+<div class="machine" role="group" aria-label="Узлы на изображении генератора">
+<button class="part" type="button" style="--x:70%;--y:19%;--w:17%;--h:10%" aria-label="Выхлопная система" aria-pressed="false" aria-controls="part-panel" data-description="Отводит выхлопные газы от двигателя. Глушитель уменьшает шум выхлопа."></button>
+<button class="part" type="button" style="--x:86%;--y:48%;--w:12%;--h:35%" aria-label="Вентиляционная решётка" aria-pressed="false" aria-controls="part-panel" data-description="Через решётку проходит воздух для охлаждения оборудования внутри корпуса."></button>
+<button class="part" type="button" style="--x:40%;--y:49%;--w:19%;--h:31%" aria-label="Сервисная дверь" aria-pressed="false" aria-controls="part-panel" data-description="Открывает доступ к оборудованию внутри корпуса для осмотра и обслуживания."></button>
+<button class="part" type="button" style="--x:62%;--y:75%;--w:29%;--h:8%" aria-label="Опорная рама" aria-pressed="false" aria-controls="part-panel" data-description="Несёт вес установки и служит основанием для её размещения на площадке."></button>
+</div>
+<div class="part-panel" id="part-panel" aria-live="polite" aria-atomic="true">
+<h3>Выберите узел</h3><p>Здесь появится описание его назначения.</p>
+</div>
+</div>
+</div></section>
+<div class="shell"><a class="next-link" href="applications.html">Посмотреть сценарии применения</a></div><script>const parts = document.querySelectorAll('.part');
+const partTitle = document.querySelector('#part-panel h3');
+const partDescription = document.querySelector('#part-panel p');
+
+function showPart(part) {
+  if (part.getAttribute('aria-pressed') === 'true') return;
+  parts.forEach(button => button.setAttribute('aria-pressed', String(button === part)));
+  partTitle.textContent = part.getAttribute('aria-label');
+  partDescription.textContent = part.dataset.description;
+}
+
+parts.forEach(part => {
+  part.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') showPart(part);
+  });
+  part.addEventListener('focus', () => {
+    if (part.matches(':focus-visible')) showPart(part);
+  });
+  part.addEventListener('click', () => showPart(part));
+});
+</script></main>
+<footer><div class="shell"><span>ФОРС · Концепт сайта-презентации</span><a href="index.html">На главную</a></div></footer>
+</body>
+</html>
